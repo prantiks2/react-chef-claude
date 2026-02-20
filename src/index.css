@@ -37,3 +37,7 @@ select {
   font: inherit;
 }
 /* CSS Resets Ends */
+
+body {
+  font-family: Inter, sans-serif;
+}
