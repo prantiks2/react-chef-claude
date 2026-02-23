@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { IngredientList } from "./IngredientList"
 import { Recipe } from "./Recipe"
+import { getRecipeFromMistral } from "../ai";
 
 export function Main() {
 
     const [ingredientList, setIngredientList] = useState([]);
 
-    const [recipeShown, setRecipeShown] = useState(false);
+    const [recipe, setRecipe] = useState("");
 
     function addIngredient(formData) {
         const newIngredient = formData.get("ingredient");
@@ -15,8 +16,9 @@ export function Main() {
         }
     }
 
-    function getRecipe() {
-        setRecipeShown(true);
+    async function getRecipe() {
+        const generatedRecipe = await getRecipeFromMistral(ingredientList);
+        setRecipe(generatedRecipe);
     }
 
     return (
@@ -31,7 +33,7 @@ export function Main() {
                 <button>Add Ingredient</button>
             </form>
             {ingredientList.length ? <IngredientList ingredientList={ingredientList} getRecipe={getRecipe}/> : null}
-            {recipeShown ? <Recipe/> : null}
+            {recipe ? <Recipe recipe={recipe} /> : null}
 
         </main>
     );
